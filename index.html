@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanCart · Clothing Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#111827', light: '#1f2937' },
+            accent: { DEFAULT: '#10b981', dark: '#059669' }
+          },
+          boxShadow: { soft: '0 8px 24px rgba(0,0,0,0.08)' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-lg bg-brand flex items-center justify-center text-white">UC</div>
+          <div class="text-xl font-semibold">UrbanCart</div>
+        </div>
+        <nav class="hidden md:flex items-center gap-6">
+          <button data-tab="products" class="tab-link text-sm font-medium text-gray-700 hover:text-black">Products</button>
+          <button data-tab="favourites" class="tab-link text-sm font-medium text-gray-700 hover:text-black">Favourites</button>
+          <button id="accountBtn" class="text-sm font-medium text-gray-700 hover:text-black">Account</button>
+          <div class="relative">
+            <button id="moreBtn" class="text-sm font-medium text-gray-700 hover:text-black">More</button>
+            <div id="moreMenu" class="absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-lg shadow-soft p-2 hidden">
+              <a class="block px-2 py-2 rounded hover:bg-gray-50 text-sm">About</a>
+              <a class="block px-2 py-2 rounded hover:bg-gray-50 text-sm">Help</a>
+              <a class="block px-2 py-2 rounded hover:bg-gray-50 text-sm">Contact</a>
+            </div>
+          </div>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center">
+            <div class="relative">
+              <svg class="h-5 w-5 absolute left-3 top-2.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+                <path d="M21 21l-4.3-4.3" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <input id="searchInput" class="pl-10 pr-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-200" placeholder="Search products" />
+            </div>
+          </div>
+          <button id="favNav" class="relative p-2 rounded-lg hover:bg-gray-100">
+            <svg class="h-5 w-5 text-gray-700" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 3.99 4 6.5 4c1.74 0 3.41.81 4.5 2.09C12.09 4.81 13.76 4 15.5 4 18.01 4 20 6 20 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+            <span id="favCount" class="absolute -top-1 -right-1 text-xs bg-black text-white rounded-full px-1">0</span>
+          </button>
+          <button id="cartNav" class="relative p-2 rounded-lg hover:bg-gray-100">
+            <svg class="h-5 w-5 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M6 6h15l-1.5 9h-12z" stroke-width="2"></path>
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="18" cy="20" r="1.5"></circle>
+            </svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 text-xs bg-black text-white rounded-full px-1">0</span>
+          </button>
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" stroke="currentColor" fill="none">
+              <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="md:hidden border-t border-gray-200 py-3 hidden">
+        <div class="flex flex-col gap-2">
+          <button data-tab="products" class="tab-link px-3 py-2 rounded hover:bg-gray-100 text-left">Products</button>
+          <button data-tab="favourites" class="tab-link px-3 py-2 rounded hover:bg-gray-100 text-left">Favourites</button>
+          <button id="accountBtnMobile" class="px-3 py-2 rounded hover:bg-gray-100 text-left">Account</button>
+          <div class="px-3 py-2">
+            <input id="searchInputMobile" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-200" placeholder="Search products" />
+          </div>
+        </div>
+      </div>
+      <input id="globalImageInput" type="file" accept="image/*" class="hidden" />
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="hero" class="mt-8">
+      <div class="rounded-2xl bg-gradient-to-r from-gray-900 to-gray-700 text-white p-8 md:p-12 shadow-soft">
+        <div class="flex flex-col md:flex-row items-center gap-10">
+          <div class="flex-1">
+            <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Elevate Your Wardrobe</h1>
+            <p class="mt-3 text-gray-300">Discover curated styles for men and women. Fast shipping and easy returns.</p>
+            <div class="mt-6 flex items-center gap-3">
+              <button data-tab="products" class="tab-link inline-flex items-center gap-2 bg-white text-black px-4 py-2 rounded-lg text-sm font-medium">
+                Shop Now
+              </button>
+              <button id="heroExplore" class="inline-flex items-center gap-2 border border-white/30 px-4 py-2 rounded-lg text-sm font-medium">Explore</button>
+            </div>
+          </div>
+          <img class="w-full md:w-80 h-48 md:h-56 object-cover rounded-xl" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1200&auto=format&fit=crop" alt="Hero" onerror="this.src='https://placehold.co/800x600/111827/FFFFFF?text=UrbanCart';this.onerror=null" />
+        </div>
+      </div>
+    </section>
+
+    <section id="controls" class="mt-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <button data-category="All" class="chip px-4 py-2 rounded-full border border-gray-200 bg-white text-sm">All</button>
+          <button data-category="Men" class="chip px-4 py-2 rounded-full border border-gray-200 bg-white text-sm">Men</button>
+          <button data-category="Women" class="chip px-4 py-2 rounded-full border border-gray-200 bg-white text-sm">Women</button>
+          <button data-category="Accessories" class="chip px-4 py-2 rounded-full border border-gray-200 bg-white text-sm">Accessories</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="sortSelect" class="px-3 py-2 border border-gray-200 rounded-lg text-sm">
+            <option value="featured">Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+          <div class="hidden md:block">
+            <input id="searchInputSecondary" class="px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Search" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productsSection" class="mt-8">
+      <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+      <div id="emptyProducts" class="hidden mt-8 text-center text-gray-600">No products found</div>
+    </section>
+
+    <section id="favouritesSection" class="mt-8 hidden">
+      <h2 class="text-xl font-semibold">Your Favourites</h2>
+      <div id="favouritesGrid" class="mt-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+      <div id="emptyFav" class="mt-6 text-gray-600">No favourites yet</div>
+    </section>
+  </main>
+
+  <div id="cartDrawer" class="fixed inset-y-0 right-0 w-full sm:w-96 bg-white border-l border-gray-200 shadow-soft transform translate-x-full transition-transform duration-300">
+    <div class="flex items-center justify-between px-4 py-4 border-b border-gray-200">
+      <div class="text-lg font-semibold">Your Cart</div>
+      <button id="closeCart" class="p-2 rounded-lg hover:bg-gray-100">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" stroke="currentColor" fill="none">
+          <path stroke-linecap="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="cartItems" class="p-4 space-y-3 overflow-y-auto h-[calc(100%-160px)]"></div>
+    <div class="p-4 border-t border-gray-200">
+      <div class="flex items-center justify-between">
+        <div class="text-sm text-gray-600">Subtotal</div>
+        <div id="cartSubtotal" class="text-lg font-semibold">₹0</div>
+      </div>
+      <button id="checkoutBtn" class="mt-4 w-full bg-black text-white py-2 rounded-lg">Checkout</button>
+    </div>
+  </div>
+
+  <div id="accountModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4">
+    <div class="w-full sm:w-[420px] bg-white rounded-2xl shadow-soft p-6">
+      <div class="text-lg font-semibold">Account</div>
+      <div class="mt-4 space-y-3">
+        <input id="accName" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Name" />
+        <input id="accEmail" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Email" />
+        <button id="loginBtn" class="w-full bg-black text-white py-2 rounded-lg">Save</button>
+        <button id="logoutBtn" class="w-full border border-gray-200 py-2 rounded-lg hidden">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-16 bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="text-lg font-semibold">UrbanCart</div>
+          <p class="mt-2 text-sm text-gray-600">Modern fashion at your fingertips.</p>
+        </div>
+        <div>
+          <div class="text-sm font-medium text-gray-900">Contact</div>
+          <p class="mt-2 text-sm text-gray-600">+91 98765 43210</p>
+          <p class="text-sm text-gray-600">support@urbancart.shop</p>
+          <p class="text-sm text-gray-600">Bengaluru, India</p>
+        </div>
+        <div>
+          <div class="text-sm font-medium text-gray-900">Links</div>
+          <div class="mt-2 space-y-1">
+            <a class="block text-sm text-gray-600">Shipping</a>
+            <a class="block text-sm text-gray-600">Returns</a>
+            <a class="block text-sm text-gray-600">FAQ</a>
+          </div>
+        </div>
+        <div>
+          <div class="text-sm font-medium text-gray-900">Newsletter</div>
+          <div class="mt-2 flex gap-2">
+            <input id="newsletterEmail" class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Email address" />
+            <button id="newsletterBtn" class="px-4 py-2 bg-black text-white rounded-lg">Join</button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 text-sm text-gray-500">© 2026 UrbanCart</div>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Classic Kurti', category: 'Women', price: 1299, image: 'https://source.unsplash.com/800x600/?kurta,kurti,ethnic&sig=1' },
+      { id: 2, name: 'Designer Suit', category: 'Women', price: 2499, image: 'https://source.unsplash.com/800x600/?salwar,suit,ethnic&sig=2' },
+      { id: 3, name: 'Punjabi Jutti', category: 'Accessories', price: 999, image: 'https://source.unsplash.com/800x600/?punjabi,jutti,mojari&sig=3' },
+      { id: 4, name: 'Handmade Jewellery', category: 'Accessories', price: 1499, image: 'https://source.unsplash.com/800x600/?handmade,jewellery&sig=4' },
+      { id: 5, name: 'Denim Jacket', category: 'Men', price: 1899, image: 'https://source.unsplash.com/800x600/?denim,jacket&sig=5' },
+      { id: 6, name: 'Summer Dress', category: 'Women', price: 1599, image: 'https://source.unsplash.com/800x600/?summer,dress&sig=6' },
+      { id: 7, name: 'Casual Tee', category: 'Men', price: 699, image: 'https://source.unsplash.com/800x600/?tshirt,casual&sig=7' },
+      { id: 8, name: 'Leather Belt', category: 'Accessories', price: 799, image: 'https://source.unsplash.com/800x600/?leather,belt&sig=8' }
+    ]
+
+    let state = {
+      category: 'All',
+      search: '',
+      sort: 'featured',
+      cart: JSON.parse(localStorage.getItem('cart') || '{}'),
+      fav: JSON.parse(localStorage.getItem('fav') || '[]'),
+      user: JSON.parse(localStorage.getItem('user') || 'null'),
+      globalImage: localStorage.getItem('globalImage') || null
+    }
+
+    const els = {
+      productsGrid: document.getElementById('productsGrid'),
+      emptyProducts: document.getElementById('emptyProducts'),
+      favouritesGrid: document.getElementById('favouritesGrid'),
+      emptyFav: document.getElementById('emptyFav'),
+      sortSelect: document.getElementById('sortSelect'),
+      searchInput: document.getElementById('searchInput'),
+      searchInputSecondary: document.getElementById('searchInputSecondary'),
+      searchInputMobile: document.getElementById('searchInputMobile'),
+      favCount: document.getElementById('favCount'),
+      cartCount: document.getElementById('cartCount'),
+      cartDrawer: document.getElementById('cartDrawer'),
+      cartItems: document.getElementById('cartItems'),
+      cartSubtotal: document.getElementById('cartSubtotal'),
+      closeCart: document.getElementById('closeCart'),
+      checkoutBtn: document.getElementById('checkoutBtn'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      mobileMenu: document.getElementById('mobileMenu'),
+      accountModal: document.getElementById('accountModal'),
+      accountBtn: document.getElementById('accountBtn'),
+      accountBtnMobile: document.getElementById('accountBtnMobile'),
+      loginBtn: document.getElementById('loginBtn'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      accName: document.getElementById('accName'),
+      accEmail: document.getElementById('accEmail'),
+      favNav: document.getElementById('favNav'),
+      cartNav: document.getElementById('cartNav'),
+      moreBtn: document.getElementById('moreBtn'),
+      moreMenu: document.getElementById('moreMenu'),
+      productsSection: document.getElementById('productsSection'),
+      favouritesSection: document.getElementById('favouritesSection'),
+      globalImageInput: document.getElementById('globalImageInput')
+    }
+
+    function currency(n) {
+      return '₹' + n.toLocaleString('en-IN')
+    }
+
+    function imageSrc(p) {
+      return state.globalImage || p.image
+    }
+
+    function filteredProducts() {
+      let arr = products.slice()
+      if (state.category !== 'All') arr = arr.filter(p => p.category === state.category)
+      const q = state.search.trim().toLowerCase()
+      if (q) arr = arr.filter(p => p.name.toLowerCase().includes(q))
+      if (state.sort === 'price_asc') arr.sort((a,b) => a.price - b.price)
+      if (state.sort === 'price_desc') arr.sort((a,b) => b.price - a.price)
+      return arr
+    }
+
+    function renderProducts() {
+      const arr = filteredProducts()
+      els.productsGrid.innerHTML = arr.map(p => `
+        <div class="bg-white rounded-xl shadow-soft overflow-hidden group">
+          <div class="relative">
+            <img class="h-44 w-full object-cover" src="${imageSrc(p)}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400/eeeeee/333333?text='+encodeURIComponent('${p.name}');this.onerror=null" />
+            <button data-id="${p.id}" class="fav-btn absolute top-3 right-3 p-2 rounded-full bg-white/80 hover:bg-white">
+              <svg class="h-5 w-5 ${state.fav.includes(p.id) ? 'text-red-500' : 'text-gray-700'}" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 3.99 4 6.5 4c1.74 0 3.41.81 4.5 2.09C12.09 4.81 13.76 4 15.5 4 18.01 4 20 6 20 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-3">
+            <div class="text-sm text-gray-500">${p.category}</div>
+            <div class="font-medium">${p.name}</div>
+            <div class="mt-1 font-semibold">${currency(p.price)}</div>
+            <div class="mt-3 flex items-center gap-2">
+              <button data-id="${p.id}" class="add-btn flex-1 bg-black text-white py-2 rounded-lg text-sm">Add to Cart</button>
+              <button data-id="${p.id}" class="quick-btn px-3 py-2 border border-gray-200 rounded-lg text-sm">Quick View</button>
+            </div>
+          </div>
+        </div>
+      `).join('')
+      els.emptyProducts.classList.toggle('hidden', arr.length > 0)
+      bindCardButtons()
+    }
+
+    function renderFavourites() {
+      const favItems = products.filter(p => state.fav.includes(p.id))
+      els.favouritesGrid.innerHTML = favItems.map(p => `
+        <div class="bg-white rounded-xl shadow-soft overflow-hidden">
+          <img class="h-44 w-full object-cover" src="${imageSrc(p)}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400/eeeeee/333333?text='+encodeURIComponent('${p.name}');this.onerror=null" />
+          <div class="p-3">
+            <div class="font-medium">${p.name}</div>
+            <div class="mt-1 font-semibold">${currency(p.price)}</div>
+            <div class="mt-3 flex items-center gap-2">
+              <button data-id="${p.id}" class="add-btn flex-1 bg-black text-white py-2 rounded-lg text-sm">Add to Cart</button>
+              <button data-id="${p.id}" class="fav-remove px-3 py-2 border border-gray-200 rounded-lg text-sm">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('')
+      els.emptyFav.classList.toggle('hidden', favItems.length > 0)
+      bindFavButtons()
+    }
+
+    function bindCardButtons() {
+      document.querySelectorAll('.add-btn').forEach(b => b.onclick = () => addToCart(+b.dataset.id))
+      document.querySelectorAll('.quick-btn').forEach(b => b.onclick = () => alert('Quick view'))
+      document.querySelectorAll('.fav-btn').forEach(b => b.onclick = () => toggleFavourite(+b.dataset.id))
+    }
+
+    function bindFavButtons() {
+      document.querySelectorAll('.fav-remove').forEach(b => b.onclick = () => toggleFavourite(+b.dataset.id))
+      document.querySelectorAll('.add-btn').forEach(b => b.onclick = () => addToCart(+b.dataset.id))
+    }
+
+    function addToCart(id) {
+      state.cart[id] = (state.cart[id] || 0) + 1
+      localStorage.setItem('cart', JSON.stringify(state.cart))
+      updateCartUI()
+      openCart()
+    }
+
+    function toggleFavourite(id) {
+      if (state.fav.includes(id)) {
+        state.fav = state.fav.filter(x => x !== id)
+      } else {
+        state.fav.push(id)
+      }
+      localStorage.setItem('fav', JSON.stringify(state.fav))
+      renderProducts()
+      renderFavourites()
+      updateCounts()
+    }
+
+    function updateCounts() {
+      const cartItemsCount = Object.values(state.cart).reduce((a,b) => a+b, 0)
+      els.cartCount.textContent = cartItemsCount
+      els.favCount.textContent = state.fav.length
+    }
+
+    function updateCartUI() {
+      const items = Object.entries(state.cart).map(([id, qty]) => {
+        const p = products.find(x => x.id === +id)
+        return { p, qty }
+      })
+      els.cartItems.innerHTML = items.map(({p, qty}) => `
+        <div class="flex gap-3">
+          <img class="h-16 w-16 object-cover rounded" src="${imageSrc(p)}" alt="${p.name}" onerror="this.src='https://placehold.co/100x100/eeeeee/333333?text='+encodeURIComponent('${p.name}');this.onerror=null" />
+          <div class="flex-1">
+            <div class="text-sm font-medium">${p.name}</div>
+            <div class="text-sm text-gray-600">${currency(p.price)} × ${qty}</div>
+            <div class="mt-2 flex items-center gap-2">
+              <button data-id="${p.id}" class="qty-dec px-2 py-1 border border-gray-200 rounded text-xs">-</button>
+              <button data-id="${p.id}" class="qty-inc px-2 py-1 border border-gray-200 rounded text-xs">+</button>
+              <button data-id="${p.id}" class="qty-del px-2 py-1 border border-gray-200 rounded text-xs">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('')
+      const subtotal = items.reduce((s, {p, qty}) => s + p.price * qty, 0)
+      els.cartSubtotal.textContent = currency(subtotal)
+      updateCounts()
+      document.querySelectorAll('.qty-dec').forEach(b => b.onclick = () => changeQty(+b.dataset.id, -1))
+      document.querySelectorAll('.qty-inc').forEach(b => b.onclick = () => changeQty(+b.dataset.id, 1))
+      document.querySelectorAll('.qty-del').forEach(b => b.onclick = () => removeItem(+b.dataset.id))
+    }
+
+    function changeQty(id, delta) {
+      state.cart[id] = (state.cart[id] || 0) + delta
+      if (state.cart[id] <= 0) delete state.cart[id]
+      localStorage.setItem('cart', JSON.stringify(state.cart))
+      updateCartUI()
+    }
+
+    function removeItem(id) {
+      delete state.cart[id]
+      localStorage.setItem('cart', JSON.stringify(state.cart))
+      updateCartUI()
+    }
+
+    function openCart() {
+      els.cartDrawer.classList.remove('translate-x-full')
+    }
+    function closeCart() {
+      els.cartDrawer.classList.add('translate-x-full')
+    }
+
+    function switchTab(tab) {
+      const showFav = tab === 'favourites'
+      els.productsSection.classList.toggle('hidden', showFav)
+      els.favouritesSection.classList.toggle('hidden', !showFav)
+      document.querySelectorAll('.tab-link').forEach(b => {
+        b.classList.toggle('text-black', b.dataset.tab === tab)
+      })
+    }
+
+    function setCategory(cat) {
+      state.category = cat
+      document.querySelectorAll('.chip').forEach(c => {
+        c.classList.toggle('bg-black', c.dataset.category === cat)
+        c.classList.toggle('text-white', c.dataset.category === cat)
+      })
+      renderProducts()
+    }
+
+    function setSearch(v) {
+      state.search = v
+      renderProducts()
+    }
+
+    function setSort(v) {
+      state.sort = v
+      renderProducts()
+    }
+
+    function openAccount() {
+      els.accountModal.classList.remove('hidden')
+      els.accountModal.classList.add('flex')
+      if (state.user) {
+        els.accName.value = state.user.name || ''
+        els.accEmail.value = state.user.email || ''
+        els.logoutBtn.classList.remove('hidden')
+      } else {
+        els.accName.value = ''
+        els.accEmail.value = ''
+        els.logoutBtn.classList.add('hidden')
+      }
+    }
+
+    function closeAccount() {
+      els.accountModal.classList.add('hidden')
+      els.accountModal.classList.remove('flex')
+    }
+
+    function login() {
+      const user = { name: els.accName.value.trim(), email: els.accEmail.value.trim() }
+      state.user = user
+      localStorage.setItem('user', JSON.stringify(user))
+      closeAccount()
+      alert('Saved')
+    }
+
+    function logout() {
+      state.user = null
+      localStorage.removeItem('user')
+      closeAccount()
+    }
+
+    els.closeCart.onclick = closeCart
+    els.checkoutBtn.onclick = () => alert('Checkout coming soon')
+    els.mobileMenuBtn.onclick = () => els.mobileMenu.classList.toggle('hidden')
+    els.accountBtn.onclick = openAccount
+    els.accountBtnMobile.onclick = openAccount
+    els.accountModal.onclick = e => { if (e.target === els.accountModal) closeAccount() }
+    els.loginBtn.onclick = login
+    els.logoutBtn.onclick = logout
+    els.favNav.onclick = () => switchTab('favourites')
+    els.cartNav.onclick = openCart
+    els.moreBtn.onclick = () => els.moreMenu.classList.toggle('hidden')
+    document.querySelectorAll('.tab-link').forEach(b => b.onclick = () => switchTab(b.dataset.tab))
+    document.querySelectorAll('.chip').forEach(c => c.onclick = () => setCategory(c.dataset.category))
+
+    els.searchInput && (els.searchInput.oninput = e => setSearch(e.target.value))
+    els.searchInputSecondary && (els.searchInputSecondary.oninput = e => setSearch(e.target.value))
+    els.searchInputMobile && (els.searchInputMobile.oninput = e => setSearch(e.target.value))
+    els.sortSelect.onchange = e => setSort(e.target.value)
+
+    function pickGlobalImage() {
+      els.globalImageInput.click()
+    }
+    els.globalImageInput.onchange = async (e) => {
+      const file = e.target.files?.[0]
+      if (!file) return
+      const reader = new FileReader()
+      reader.onload = () => {
+        state.globalImage = reader.result
+        localStorage.setItem('globalImage', state.globalImage)
+        renderProducts()
+        renderFavourites()
+        updateCartUI()
+        alert('Global image set')
+      }
+      reader.readAsDataURL(file)
+    }
+    function clearGlobalImage() {
+      state.globalImage = null
+      localStorage.removeItem('globalImage')
+      renderProducts()
+      renderFavourites()
+      updateCartUI()
+      alert('Global image cleared')
+    }
+
+    const moreMenu = document.getElementById('moreMenu')
+    if (moreMenu) {
+      const setItem = document.createElement('a')
+      setItem.textContent = 'Set Global Image'
+      setItem.className = 'block px-2 py-2 rounded hover:bg-gray-50 text-sm cursor-pointer'
+      setItem.onclick = pickGlobalImage
+      const clearItem = document.createElement('a')
+      clearItem.textContent = 'Clear Global Image'
+      clearItem.className = 'block px-2 py-2 rounded hover:bg-gray-50 text-sm cursor-pointer'
+      clearItem.onclick = clearGlobalImage
+      moreMenu.appendChild(setItem)
+      moreMenu.appendChild(clearItem)
+    }
+
+    renderProducts()
+    renderFavourites()
+    updateCartUI()
+    setCategory('All')
+    switchTab('products')
+  </script>
+</body>
+</html>

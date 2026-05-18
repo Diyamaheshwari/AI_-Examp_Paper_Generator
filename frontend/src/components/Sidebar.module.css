@@ -1,0 +1,238 @@
+.sidebar {
+  height: 100vh;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: width var(--transition-sidebar);
+  position: relative;
+  z-index: 50;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.sidebarExpanded {
+  width: var(--sidebar-expanded-width);
+}
+
+.sidebarCollapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+.header {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-color);
+  justify-content: space-between;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.userName {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.logoutBtn {
+  font-size: 0.75rem;
+  color: #ef4444;
+  font-weight: 700;
+  opacity: 0.8;
+  transition: all 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.logoutBtn:hover {
+  opacity: 1;
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-neon), var(--accent-indigo));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 0 15px var(--accent-glow);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.contentWrapper {
+  transition: opacity var(--transition-fast);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.brandIcon {
+  color: var(--accent-neon);
+  min-width: 24px;
+}
+
+.brandText {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-main);
+  transition: opacity var(--transition-fast);
+}
+
+.toggleBtn {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all var(--transition-fast);
+}
+
+.toggleBtn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-main);
+}
+
+/* Menu Items */
+.nav {
+  flex: 1;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  margin: 0 10px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  group: true;
+}
+
+.navItem:hover {
+  background-color: rgba(51, 65, 85, 0.5);
+  color: var(--text-main);
+  transform: translateX(4px);
+}
+
+.active {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--accent-neon);
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--accent-neon);
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.active .icon {
+  color: var(--accent-neon);
+  filter: drop-shadow(0 0 8px var(--accent-neon));
+}
+
+.icon {
+  min-width: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--transition-fast);
+}
+
+.label {
+  margin-left: 12px;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.sidebarCollapsed .label {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute; /* Remove from flow */
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.sidebarCollapsed .navItem:hover .tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(15px);
+}
+
+.footer {
+  padding: 10px 0;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  margin: 0 10px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  position: relative;
+  width: calc(100% - 20px);
+}
+
+.themeToggle:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.themeToggle .icon {
+  color: var(--accent-indigo);
+}
+
+.light-theme .themeToggle .icon {
+  color: #f59e0b; /* Amber/Sun color */
+}
+

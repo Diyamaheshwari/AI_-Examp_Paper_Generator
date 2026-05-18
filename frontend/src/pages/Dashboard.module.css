@@ -1,0 +1,176 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.welcomeSection {
+  margin-bottom: 10px;
+}
+
+.welcomeSection h2 {
+  font-size: 2rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.welcomeSection p {
+  color: var(--text-muted);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.statCard {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.iconWrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-hover);
+  color: var(--accent-neon);
+}
+
+.statContent h3 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.paperList, .difficultyChart {
+  padding: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.sectionHeader h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.viewAll {
+  font-size: 0.85rem;
+  color: var(--accent-neon);
+  font-weight: 600;
+}
+
+.paperItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--bg-card-item);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+  margin-bottom: 12px;
+}
+
+.paperItem:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-neon);
+  transform: translateX(5px);
+}
+
+.paperInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.paperIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glow-indigo);
+  color: var(--accent-indigo);
+}
+
+.paperMeta h4 {
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.paperMeta p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.chartContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chartBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.barTrack {
+  height: 8px;
+  background: var(--bg-dark);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease-in-out;
+}
